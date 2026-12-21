@@ -24,8 +24,11 @@ config.yaml
 !.env.example
 !config.example.yaml
 
-# —— 业务文档（公司 Spec/规则手册/SOP，不入公开版本库）——
+# —— 业务文档与业务真值数据（不入公开版本库；本地保留，clone 后需另行放置）——
 label files/
+SourceData/
+test/DATA-QC-001*
+# golden/ 为脱敏演示样例（CALL-DEMO-0001/0002），不在此列
 
 # —— Docker 运行产物 ——
 *.log

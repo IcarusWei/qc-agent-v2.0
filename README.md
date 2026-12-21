@@ -16,9 +16,9 @@ tasks/        Celery（demo eager / docker Worker+Beat）+ 15:00 报告生成 +
 server/       FastAPI 内部业务 API（RBAC + 个人视图）+ /open/v1 只读对外 + ReAct 解读层
 mcp/          轻量只读 MCP server（2025-06-18 协议，JSON-RPC over HTTP）
 frontend/     免构建 Vue3 SPA（复核工作台/看板/日批发布件/申诉/规则速查）
-golden/       样例级 golden（inputs + expected）
-SourceData/   27 通测评集（inputs + labels）
-test/         db / workflow E2E / API / MCP 冒烟测试
+golden/       样例级 golden（inputs + expected，脱敏演示样例）
+SourceData/   27 通业务测评集（不入库；本地自备后 evaluate 可跑）
+test/         db / workflow E2E / API / MCP 工程测试（数据源为 golden/，不依赖业务测评集）
 config.yaml   全量配置（LLM 级联/抽检盐值/调度/认证等）
 config/workdays.yaml  工作日历（节假日；发布顺延判定）
 ```

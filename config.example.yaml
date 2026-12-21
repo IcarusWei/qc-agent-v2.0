@@ -20,6 +20,8 @@ llm:
   prompt_cache: true
 
 # ==================== 路径配置 ====================
+# 注：业务测评集（27 通）不入库（见 .gitignore），需按此路径本地自备后 python -m src.cli evaluate 才能跑；
+#     golden/ 为脱敏演示样例，随仓库提供，python -m src.cli golden 开箱即跑。
 paths:
   inputs_dir: "SourceData/DATA-QC-001电话审核质检Agent测评集/inputs"
   labels_dir: "SourceData/DATA-QC-001电话审核质检Agent测评集/labels"
