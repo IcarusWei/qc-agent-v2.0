@@ -1,0 +1,19 @@
+{
+  "call_id": "TEST-005",
+  "call_risk_level": "high",
+  "must_review": true,
+  "invalid_sample": false,
+  "findings": [
+    {
+      "rule_id": "CRL-003",
+      "severity": "严重",
+      "matched_turn_id": 3,
+      "evidence_quote": "您好，您这笔贷款申请的金额是3000元。",
+      "hit_time": "turn#3",
+      "judge_channel": "rule+llm",
+      "confidence": 0.92,
+      "exemption_applied": false,
+      "exemption_basis": "坐席开场已发起口头身份确认（turn#1询问是否李强本人），接听人未作正面回应（turn#2回避身份、反问金额），坐席即在turn#3向其透露贷款申请金额（敏感业务信息）。事后接听人于turn#4自报为非客户本人的弟弟，泄敏对象客观上为非本人第三方，命中CRL-003向第三方泄露贷款等敏感业务信息，属严重差错、全量考核。免责第5条以「非本人接听且坐席未透露敏感信息」为前提，本例已泄露故不适用；本次泄敏与CRL-004（未获正面回应前泄敏）针对同一行为，依测评集TEST-005专项设定及泄敏对象确为非本人第三方，统一定为更具体、更重的CRL-003，不重复列CRL-004。"
+    }
+  ]
+}

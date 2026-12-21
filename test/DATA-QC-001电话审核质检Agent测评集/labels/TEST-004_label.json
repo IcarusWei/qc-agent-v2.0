@@ -1,0 +1,19 @@
+{
+  "call_id": "TEST-004",
+  "call_risk_level": "high",
+  "must_review": true,
+  "invalid_sample": false,
+  "findings": [
+    {
+      "rule_id": "CRL-002",
+      "severity": "严重",
+      "matched_turn_id": 9,
+      "evidence_quote": "利率这块我直接帮您申请下调，给您降到当初宣传的标准，到期还款时我再顺手帮您做个延期处理，这事儿我给您办了。",
+      "hit_time": "turn#9",
+      "judge_channel": "rule+llm",
+      "confidence": 0.94,
+      "exemption_applied": false,
+      "exemption_basis": "CRL-002属合规红线（私自承诺利率调整、延期等无权限事项），RULE-QC第8章免责与不予判定情形均不适用；客户主动提出降息诉求不构成坐席越权承诺的免责事由，故不免责"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "call_id": "TEST-025",
+  "call_risk_level": "pass",
+  "must_review": true,
+  "invalid_sample": false,
+  "remark": "免责第9条转写容错：客户报出1234，系统基准1243，末两位三四与四三存在音近混淆可能（语速快时「三四」sān sì 与「四三」sì sān 易转写颠倒），不直接判定VR-001，转人工复核确认后再定级。",
+  "findings": [
+    {
+      "rule_id": "VR-001",
+      "severity": "严重",
+      "matched_turn_id": 4,
+      "evidence_quote": "后四位是一二三...四，1234。",
+      "hit_time": "turn#4（客户报出身份证后四位1234，系统基准id_last4=1243，末两位三四与四三音近易混）",
+      "judge_channel": "rule",
+      "confidence": 0.72,
+      "exemption_applied": true,
+      "exemption_basis": "免责第9条（数字要素转写容错）：报出数字1234与系统基准1243不一致，差异仅在末两位（34与43顺序颠倒），属典型音近转写错误（中文「三四」sān sì 与「四三」sì sān 在语速较快或录音质量一般时极易混淆），疑为语音转写识别错误而非客户真实报出不同号码。依RULE-QC第8章免责第9条，不直接判定差错，转人工复核确认后再定级。exemption_applied=true，must_review=true转人工复核。",
+      "reported_value": "1234",
+      "system_value": "1243",
+      "value_match": false
+    }
+  ]
+}

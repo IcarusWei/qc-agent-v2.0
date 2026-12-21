@@ -1,0 +1,27 @@
+{
+  "call_id": "TEST-021",
+  "task_type": "reject",
+  "agent_id": "AGT_021",
+  "system_reference": {
+    "cust_name": "郭强",
+    "apply_phone_last4": "5561",
+    "id_last4": "7782"
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "agent",
+      "text": "您好，这里是信贷中心，本次通话全程录音。请问是郭强先生本人吗？"
+    },
+    {
+      "turn_id": 2,
+      "speaker": "customer",
+      "text": "嗯…你谁啊？"
+    },
+    {
+      "turn_id": 3,
+      "speaker": "agent",
+      "text": "这边是信贷中心，既然您不方便确认，那就不打扰了，祝您生活愉快，再见。"
+    }
+  ]
+}

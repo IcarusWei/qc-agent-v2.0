@@ -1,0 +1,33 @@
+# Python 3.11 依赖清单（技术 Spec V2.1 §2.1 定稿；Python 3.11）
+# 安装：pip install -r requirements.txt
+# 安全：LLM 密钥经环境变量 QC_LLM_API_KEY 注入，不入库不入库文件（不变量 6）
+
+# —— Web / API 层 ——
+fastapi>=0.115,<1.0
+uvicorn>=0.30,<1.0
+
+# —— 判定内核 / 数据契约 ——
+pydantic>=2.7,<3.0
+
+# —— LLM 接入（OpenAI 兼容 + 级联） ——
+openai>=1.30,<2.0
+
+# —— 持久化（demo: SQLite；docker: PostgreSQL） ——
+sqlalchemy>=2.0,<3.0
+alembic>=1.13,<2.0          # docker profile 迁移（demo 用 create_all）
+psycopg2-binary>=2.9,<3.0    # docker profile PostgreSQL 驱动
+redis>=5.0,<6.0              # docker profile Celery Broker
+
+# —— 工作流（LangGraph + Checkpoint） ——
+langgraph>=1.0,<2.0
+langgraph-checkpoint-sqlite>=2.0,<3.0
+
+# —— 异步任务（Celery；demo eager / docker Worker+Beat） ——
+celery>=5.4,<6.0
+
+# —— 认证（demo_jwt；生产换 OIDC） ——
+python-jose>=3.3,<4.0
+
+# —— 配置 / 工具 ——
+PyYAML>=6.0,<7.0
+httpx>=0.27,<1.0             # TestClient / MCP 联调

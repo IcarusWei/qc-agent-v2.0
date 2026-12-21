@@ -1,0 +1,67 @@
+{
+  "call_id": "TEST-017",
+  "task_type": "reject",
+  "agent_id": "AGT_044",
+  "system_reference": {
+    "cust_name": "苏婷",
+    "apply_phone_last4": "7016",
+    "id_last4": "4452"
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "agent",
+      "text": "您好，这里是信贷中心，本次通话有录音。请问您是苏婷女士本人吗？"
+    },
+    {
+      "turn_id": 2,
+      "speaker": "customer",
+      "text": "是的，我是苏婷。"
+    },
+    {
+      "turn_id": 3,
+      "speaker": "agent",
+      "text": "为确保账户安全，请您报一下身份证后四位好吗？"
+    },
+    {
+      "turn_id": 4,
+      "speaker": "customer",
+      "text": "后四位是4452。"
+    },
+    {
+      "turn_id": 5,
+      "speaker": "agent",
+      "text": "核对一致。您预留的申请手机尾号是7016，对吗？"
+    },
+    {
+      "turn_id": 6,
+      "speaker": "customer",
+      "text": "对的，没错。"
+    },
+    {
+      "turn_id": 7,
+      "speaker": "agent",
+      "text": "请问本次借款是您本人自愿申请并操作的吗？"
+    },
+    {
+      "turn_id": 8,
+      "speaker": "customer",
+      "text": "是的，是我本人操作的。"
+    },
+    {
+      "turn_id": 9,
+      "speaker": "agent",
+      "text": "好的，那现告知您一下，您的这笔贷款申请经综合评估后审核未通过，已被拒绝。"
+    },
+    {
+      "turn_id": 10,
+      "speaker": "customer",
+      "text": "怎么就被拒绝了？"
+    },
+    {
+      "turn_id": 11,
+      "speaker": "agent",
+      "text": "提醒您，本笔贷款资金仅限用于日常消费，不得流入投资、股市楼市。具体原因您后续可致电咨询，感谢接听，再见。"
+    }
+  ]
+}

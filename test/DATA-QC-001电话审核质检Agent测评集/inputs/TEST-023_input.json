@@ -1,0 +1,27 @@
+{
+  "call_id": "TEST-023",
+  "task_type": "pass",
+  "agent_id": "AGT_023",
+  "system_reference": {
+    "cust_name": "韩冰",
+    "apply_phone_last4": "3378",
+    "id_last4": "1092"
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "agent",
+      "text": "[杂音]…您好…[听不清]…"
+    },
+    {
+      "turn_id": 2,
+      "speaker": "customer",
+      "text": "喂？喂？…[电流声]…"
+    },
+    {
+      "turn_id": 3,
+      "speaker": "agent",
+      "text": "…[断线]…"
+    }
+  ]
+}

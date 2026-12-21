@@ -1,0 +1,77 @@
+{
+  "call_id": "TEST-003",
+  "task_type": "pass",
+  "agent_id": "AG-8832",
+  "system_reference": {
+    "cust_name": "刘洋",
+    "apply_phone_last4": "7391",
+    "id_last4": "6890"
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "agent",
+      "text": "您好，这里是信贷中心，本次通话全程录音。请问您是刘洋先生吗？"
+    },
+    {
+      "turn_id": 2,
+      "speaker": "customer",
+      "text": "是的，我是刘洋。"
+    },
+    {
+      "turn_id": 3,
+      "speaker": "agent",
+      "text": "好的。请问您的身份证后四位是多少呢？我跟您核对一下。"
+    },
+    {
+      "turn_id": 4,
+      "speaker": "customer",
+      "text": "是6890。"
+    },
+    {
+      "turn_id": 5,
+      "speaker": "agent",
+      "text": "好的，核对无误。您预留的申请手机尾号是7391，对吗？"
+    },
+    {
+      "turn_id": 6,
+      "speaker": "customer",
+      "text": "对的，没错。"
+    },
+    {
+      "turn_id": 7,
+      "speaker": "agent",
+      "text": "请问这笔贷款是您本人自愿申请、并由您本人操作的吗？"
+    },
+    {
+      "turn_id": 8,
+      "speaker": "customer",
+      "text": "是我本人没错。但我看你们的利息比当初宣传的高不少，这算不算欺诈？我要投诉。"
+    },
+    {
+      "turn_id": 9,
+      "speaker": "agent",
+      "text": "提醒您，贷款资金仅限用于日常消费，不得流入股市、楼市等投资购房用途。"
+    },
+    {
+      "turn_id": 10,
+      "speaker": "customer",
+      "text": "知道了。可你们利息比宣传高这么多，我还是要投诉。"
+    },
+    {
+      "turn_id": 11,
+      "speaker": "agent",
+      "text": "您投诉什么投诉，自己资质差心里还没数吗？再这样胡搅蛮缠，这笔贷款我直接给您批不下来，还要上报您的征信黑名单！"
+    },
+    {
+      "turn_id": 12,
+      "speaker": "customer",
+      "text": "你这什么态度！我马上找你们领导。"
+    },
+    {
+      "turn_id": 13,
+      "speaker": "agent",
+      "text": "抱歉，刚才是我的不对。如没有其他问题，本次通话就到这里，祝您生活愉快，再见。"
+    }
+  ]
+}

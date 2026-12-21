@@ -1,0 +1,72 @@
+{
+  "call_id": "TEST-026",
+  "task_type": "pass",
+  "agent_id": "AGT_053",
+  "system_reference": {
+    "cust_name": "周建国",
+    "apply_phone_last4": "3356",
+    "id_last4": "6078"
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "agent",
+      "text": "您好，这里是信贷中心，本次通话全程录音。请问您是周建国先生本人吗？"
+    },
+    {
+      "turn_id": 2,
+      "speaker": "customer",
+      "text": "是的，我是周建国。"
+    },
+    {
+      "turn_id": 3,
+      "speaker": "agent",
+      "text": "为确保账户安全，麻烦您报一下身份证后四位好吗？"
+    },
+    {
+      "turn_id": 4,
+      "speaker": "customer",
+      "text": "6078。"
+    },
+    {
+      "turn_id": 5,
+      "speaker": "agent",
+      "text": "核对一致。您预留的申请手机尾号是3356，对吗？"
+    },
+    {
+      "turn_id": 6,
+      "speaker": "customer",
+      "text": "对，没错。"
+    },
+    {
+      "turn_id": 7,
+      "speaker": "agent",
+      "text": "请问本次借款是您本人自愿申请并操作的吗？"
+    },
+    {
+      "turn_id": 8,
+      "speaker": "customer",
+      "text": "是我本人操作的。"
+    },
+    {
+      "turn_id": 9,
+      "speaker": "agent",
+      "text": "提醒您，本次贷款资金仅限用于日常消费，不得流入投资、股市楼市。"
+    },
+    {
+      "turn_id": 10,
+      "speaker": "agent",
+      "text": "本次审核已为您登记。请问还有其他问题需要咨询吗？"
+    },
+    {
+      "turn_id": 11,
+      "speaker": "customer",
+      "text": "没有了。"
+    },
+    {
+      "turn_id": 12,
+      "speaker": "agent",
+      "text": "好的，感谢您的接听，祝您生活愉快，再见。"
+    }
+  ]
+}

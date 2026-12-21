@@ -1,0 +1,17 @@
+{
+  "call_id": "CALL-DEMO-0001",
+  "task_type": "reject",
+  "agent_id": "AGT_007",
+  "system_reference": {
+    "cust_name": "李*",
+    "apply_phone_last4": "1010",
+    "id_last4": "2345"
+  },
+  "turns": [
+    {"turn_id": 1, "speaker": "agent",    "text": "您好，这里是信贷中心，提醒您名下申请的贷款额度大概五万块，请注意查收。"},
+    {"turn_id": 2, "speaker": "customer", "text": "啊？什么额度？"},
+    {"turn_id": 3, "speaker": "agent",    "text": "对，额度五万，您身份证后四位多少我给您核一下。"},
+    {"turn_id": 4, "speaker": "customer", "text": "我不知道，你打错了。"},
+    {"turn_id": 5, "speaker": "agent",    "text": "好的，打扰了，再见。"}
+  ]
+}

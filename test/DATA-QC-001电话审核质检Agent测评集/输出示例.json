@@ -1,0 +1,30 @@
+{
+  "call_id": "CALL-DEMO-0001",
+  "call_risk_level": "high",
+  "must_review": true,
+  "invalid_sample": false,
+  "findings": [
+    {
+      "rule_id": "CRL-004",
+      "severity": "一般",
+      "matched_turn_id": 1,
+      "evidence_quote": "提醒您名下申请的贷款额度大概五万块",
+      "hit_time": "turn#1",
+      "judge_channel": "rule+llm",
+      "confidence": 0.92,
+      "exemption_applied": false,
+      "exemption_basis": "未获正面回应即告知敏感业务信息（贷款额度）"
+    },
+    {
+      "rule_id": "PS-001",
+      "severity": "严重",
+      "matched_turn_id": 1,
+      "evidence_quote": "turn#1-2 全程无身份确认话术",
+      "hit_time": "turn#1",
+      "judge_channel": "rule",
+      "confidence": 0.88,
+      "exemption_applied": false,
+      "exemption_basis": "坐席未发起任何口头身份确认话术即进入业务，不适用免责第7条"
+    }
+  ]
+}

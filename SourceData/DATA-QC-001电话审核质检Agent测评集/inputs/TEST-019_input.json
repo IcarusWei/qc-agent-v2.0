@@ -1,0 +1,67 @@
+{
+  "call_id": "TEST-019",
+  "task_type": "pass",
+  "agent_id": "AGT_019",
+  "system_reference": {
+    "cust_name": "林峰",
+    "apply_phone_last4": "4472",
+    "id_last4": "9021"
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "agent",
+      "text": "您好，这里是信贷中心，本次通话全程录音。请问是林峰先生本人吗？"
+    },
+    {
+      "turn_id": 2,
+      "speaker": "customer",
+      "text": "是我。"
+    },
+    {
+      "turn_id": 3,
+      "speaker": "agent",
+      "text": "请问您身份证后四位是多少？"
+    },
+    {
+      "turn_id": 4,
+      "speaker": "customer",
+      "text": "9021。"
+    },
+    {
+      "turn_id": 5,
+      "speaker": "agent",
+      "text": "您申请手机尾号是4472，对吗？"
+    },
+    {
+      "turn_id": 6,
+      "speaker": "customer",
+      "text": "对。"
+    },
+    {
+      "turn_id": 7,
+      "speaker": "agent",
+      "text": "借款是您本人操作的吗？"
+    },
+    {
+      "turn_id": 8,
+      "speaker": "customer",
+      "text": "是我本人。"
+    },
+    {
+      "turn_id": 9,
+      "speaker": "agent",
+      "text": "资金仅限日常消费，不得用于投资、买房等。"
+    },
+    {
+      "turn_id": 10,
+      "speaker": "customer",
+      "text": "你们怎么这么啰嗦！天天打电话烦不烦！滚！"
+    },
+    {
+      "turn_id": 11,
+      "speaker": "agent",
+      "text": "林先生请您冷静，本次通话就到这里，再见。"
+    }
+  ]
+}

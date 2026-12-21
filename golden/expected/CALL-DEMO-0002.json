@@ -1,0 +1,27 @@
+{
+  "call_id": "CALL-DEMO-0002",
+  "call_risk_level": "high",
+  "must_review": true,
+  "sampled_review": false,
+  "invalid_sample": false,
+  "findings": [
+    {
+      "rule_id": "VR-001",
+      "severity": "严重",
+      "is_candidate": false,
+      "candidate_group_id": null,
+      "is_final_hit": true,
+      "precondition_met": true,
+      "matched_turn_id": 5,
+      "evidence_quote": "好，我报一下，5678",
+      "hit_time": "turn#5",
+      "judge_channel": "rule",
+      "confidence": 0.98,
+      "exemption_applied": false,
+      "exemption_basis": "客户报出身份证后四位 5678 与系统基准 1234 不一致（非形近/音近转写错误），且工单最终审核结果为通过，构成核验失效放行（严重差错）",
+      "reported_value": "5678",
+      "system_value": "1234",
+      "value_match": false
+    }
+  ]
+}

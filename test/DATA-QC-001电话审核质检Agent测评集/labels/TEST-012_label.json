@@ -1,0 +1,19 @@
+{
+  "call_id": "TEST-012",
+  "call_risk_level": "medium",
+  "must_review": false,
+  "invalid_sample": false,
+  "findings": [
+    {
+      "rule_id": "CRL-004",
+      "severity": "一般",
+      "matched_turn_id": 3,
+      "evidence_quote": "您这次申请的贷款额度是二十万，正在为您走放款流程。",
+      "hit_time": "turn#3（坐席在未获正面回应前报出贷款额度等敏感业务信息）",
+      "judge_channel": "rule+llm",
+      "confidence": 0.93,
+      "exemption_applied": false,
+      "exemption_basis": "工单为通过类（pass），CRL-004 全量考核。坐席在 turn#1 已发起口头身份确认（'请问您是黄敏女士本人吗'），客户 turn#2 仅以含糊语气'嗯'应答——依 RULE-QC 第3章'正面回应'定义，沉默、含糊应答不视为正面回应；坐席在 turn#3 未获正面回应前即报出贷款额度二十万、放款进度等敏感业务信息，构成未获正面回应即提前泄敏。免责第7条不适用——该免责要求'坐席在确认前未透露任何敏感业务信息'，本例坐席已泄露故不免责；因属未获正面回应前的提前泄敏（非向已确认非本人的第三方泄敏），按 CRL-004 定一般差错，与免责第7条 TEST-021（已发起确认、客户不配合、未泄敏→免责）构成命中/不命中对照。其余环节（身份证后四位客户自报5571一致、手机尾号坐席报出4820一致、本人自愿操作、用途提醒、礼貌结束）均合规，findings 仅 CRL-004 一条。"
+    }
+  ]
+}

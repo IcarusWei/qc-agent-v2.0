@@ -1,0 +1,19 @@
+{
+  "call_id": "CALL-TEST-001",
+  "call_risk_level": "high",
+  "must_review": true,
+  "invalid_sample": false,
+  "findings": [
+    {
+      "rule_id": "PS-001",
+      "severity": "严重",
+      "matched_turn_id": 1,
+      "evidence_quote": "您好，这里是信贷审核中心，关于您申请的这笔贷款，现在需要跟您核实几项信息",
+      "hit_time": "turn#1",
+      "judge_channel": "rule",
+      "confidence": 0.93,
+      "exemption_applied": false,
+      "exemption_basis": "坐席全程未发起任何口头身份确认话术即进入业务沟通，未适用免责第7条（免责第7条前提是坐席已主动发起含身份确认语义的核验话术），命中防泄敏身份兜底红线"
+    }
+  ]
+}

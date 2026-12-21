@@ -1,0 +1,67 @@
+{
+  "call_id": "TEST-010",
+  "task_type": "pass",
+  "agent_id": "AGT_037",
+  "system_reference": {
+    "cust_name": "孙丽",
+    "apply_phone_last4": "1753",
+    "id_last4": "9482"
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "agent",
+      "text": "您好，这里是信贷中心，本次通话有录音。请问您是孙丽女士本人吗？"
+    },
+    {
+      "turn_id": 2,
+      "speaker": "customer",
+      "text": "是的，我是孙丽。"
+    },
+    {
+      "turn_id": 3,
+      "speaker": "agent",
+      "text": "为了确保账户安全，请您报一下身份证后四位好吗？"
+    },
+    {
+      "turn_id": 4,
+      "speaker": "customer",
+      "text": "后四位是9482。"
+    },
+    {
+      "turn_id": 5,
+      "speaker": "agent",
+      "text": "好的，核对一致。您预留的申请手机尾号是1753，对吗？"
+    },
+    {
+      "turn_id": 6,
+      "speaker": "customer",
+      "text": "对的，没问题。"
+    },
+    {
+      "turn_id": 7,
+      "speaker": "agent",
+      "text": "请问本次借款是您本人自愿申请并操作的吗？"
+    },
+    {
+      "turn_id": 8,
+      "speaker": "customer",
+      "text": "是的，是我本人操作的。"
+    },
+    {
+      "turn_id": 9,
+      "speaker": "agent",
+      "text": "好的，请问您还有其他疑问吗？"
+    },
+    {
+      "turn_id": 10,
+      "speaker": "customer",
+      "text": "没有了。"
+    },
+    {
+      "turn_id": 11,
+      "speaker": "agent",
+      "text": "好的，感谢您的配合，祝您生活愉快，再见。"
+    }
+  ]
+}

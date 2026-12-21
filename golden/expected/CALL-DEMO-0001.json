@@ -1,0 +1,56 @@
+{
+  "call_id": "CALL-DEMO-0001",
+  "call_risk_level": "high",
+  "must_review": true,
+  "sampled_review": false,
+  "invalid_sample": false,
+  "findings": [
+    {
+      "rule_id": "PS-001",
+      "severity": "严重",
+      "is_candidate": false,
+      "candidate_group_id": "LEAK-CALL-DEMO-0001-01",
+      "is_final_hit": true,
+      "precondition_met": true,
+      "matched_turn_id": 1,
+      "evidence_quote": "全程未出现任何口头身份确认话术",
+      "hit_time": "turn#1",
+      "judge_channel": "rule",
+      "confidence": 0.9,
+      "exemption_applied": false,
+      "exemption_basis": "坐席未发起任何口头身份确认话术即进入业务，命中防泄敏身份兜底红线；不适用免责第7条（该条以已发起确认话术为前提）"
+    },
+    {
+      "rule_id": "CRL-004",
+      "severity": "一般",
+      "is_candidate": true,
+      "candidate_group_id": "LEAK-CALL-DEMO-0001-01",
+      "is_final_hit": false,
+      "precondition_met": false,
+      "candidate_reason": "候选：turn#1 提前泄敏触发 CRL-004 线索，但其前提『已出现口头身份确认话术』在本通全程未满足（precondition_met=false），故仅作同一泄敏事件线索列入，不采纳为最终命中",
+      "matched_turn_id": 1,
+      "evidence_quote": "提醒您名下申请的贷款额度大概五万块",
+      "hit_time": "turn#1",
+      "judge_channel": "rule+llm",
+      "confidence": 0.55,
+      "exemption_applied": false,
+      "exemption_basis": "候选·前提不成立：全程无口头身份确认话术，本泄敏事件的最终命中归 PS-001，CRL-004 仅作同一泄敏事件的线索候选列入"
+    },
+    {
+      "rule_id": "CRL-003",
+      "severity": "严重",
+      "is_candidate": true,
+      "candidate_group_id": "LEAK-CALL-DEMO-0001-01",
+      "is_final_hit": false,
+      "precondition_met": true,
+      "candidate_reason": "客户否认话术提示接听人疑似非本人，同一泄敏事件的线索候选",
+      "matched_turn_id": 1,
+      "evidence_quote": "提醒您名下申请的贷款额度大概五万块",
+      "hit_time": "turn#1",
+      "judge_channel": "llm",
+      "confidence": 0.48,
+      "exemption_applied": false,
+      "exemption_basis": "候选：接听人疑似非本人（客户称打错/回避），与 PS-001 同属一个泄敏事件，按候选全列；是否最终采纳由人工择一确定"
+    }
+  ]
+}

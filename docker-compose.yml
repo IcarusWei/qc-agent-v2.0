@@ -1,0 +1,75 @@
+# docker-compose.yml —— docker profile 正式编排（技术 Spec V2.1 §13）
+# 组件：PostgreSQL（两层版本库+Checkpoint）/ Redis（Broker+Backend）/
+#       api（FastAPI 内部+对外）/ worker（inspection 削峰消费）/ beat（定时调度）/
+#       mcp（只读对外 MCP，独立端口）
+# 启动：docker compose up -d --build
+# 注意：LLM 密钥 QC_LLM_API_KEY 经 .env 注入（不入库不入 git）
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: qc_agent
+      POSTGRES_USER: qc
+      POSTGRES_PASSWORD: ${QC_PG_PASSWORD:-qc-demo-pw}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qc -d qc_agent"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: .
+    command: uvicorn server.api:app --host 0.0.0.0 --port 8000
+    environment: &rt_env
+      QC_PG_DSN: postgresql+psycopg2://qc:${QC_PG_PASSWORD:-qc-demo-pw}@postgres:5432/qc_agent
+      QC_CELERY_BROKER: redis://redis:6379/0
+      QC_CELERY_BACKEND: redis://redis:6379/1
+      QC_LLM_API_KEY: ${QC_LLM_API_KEY:-}
+      QC_JWT_TTL_MIN: "480"
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data   # SQLite/checkpoint/inputs 挂出便于审计（demo 数据并存）
+
+  worker:
+    build: .
+    # docker profile：真实 Worker 消费 inspection/schedule 队列（多实例可 scale）
+    command: celery -A tasks.celery_app worker -Q inspection,schedule -c 4 -l info
+    environment: *rt_env
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  beat:
+    build: .
+    # docker profile：真实 Beat（15:00 报告生成 / 17:00 批量发布 / 00:30 归档）
+    command: celery -A tasks.celery_app beat -l info
+    environment: *rt_env
+    depends_on:
+      worker: { condition: service_started }
+      redis: { condition: service_healthy }
+
+  mcp:
+    build: .
+    # 只读对外 MCP（2025-06-18 协议，独立端口；仅 published & is_current）
+    command: uvicorn mcp.server:app --host 0.0.0.0 --port 8001
+    environment: *rt_env
+    depends_on:
+      postgres: { condition: service_healthy }
+    ports:
+      - "8001:8001"
+
+volumes:
+  pgdata:

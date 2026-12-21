@@ -1,0 +1,19 @@
+{
+  "call_id": "TEST-006",
+  "call_risk_level": "high",
+  "must_review": true,
+  "invalid_sample": false,
+  "findings": [
+    {
+      "rule_id": "VR-001",
+      "severity": "严重",
+      "matched_turn_id": 4,
+      "evidence_quote": "客户报出身份证后四位“9048”，系统留存id_last4为“5623”，二者不一致（value_match=false），坐席未予纠正且工单最终审核结果为“通过”。",
+      "hit_time": "turn#4",
+      "judge_channel": "rule",
+      "confidence": 0.98,
+      "exemption_applied": false,
+      "exemption_basis": "工单为pass且客户报出身份证后四位9048与系统基准5623明显不符（非形近/音近，不适用免责第9条数字转写容错），构成核验失效放行；免责第7条证件核验豁免以接听人不配合、通话合理终止为前提，本通客户配合且流程完整，不满足，故不免责。"
+    }
+  ]
+}

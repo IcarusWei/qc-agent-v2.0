@@ -1,0 +1,89 @@
+# ============================================================
+# config.example.yaml —— 配置模板（不入库的真实配置见 .gitignore）
+# 使用：复制本文件为 config.yaml 后按需修改（cp config.example.yaml config.yaml）
+# 安全：LLM API Key 一律通过环境变量 QC_LLM_API_KEY 提供，本文件不存储任何密钥
+# ============================================================
+
+# ==================== LLM 接入（OpenAI 兼容 + 模型级联 + Prompt Caching） ====================
+llm:
+  enabled: false           # 置 true 启用真实 LLM（需先设置环境变量 QC_LLM_API_KEY）；false 走内置启发式（确定性可复现）
+  base_url: "https://api.deepseek.com"   # 任意 OpenAI 兼容服务地址，供应商可替换
+  model: "deepseek-chat"   # 未配置级联时的默认模型
+  timeout: 60              # 单次调用超时（秒）
+  max_retries: 2           # 解析失败/超时重试次数
+  # —— 模型级联：轻模型路由/要素抽取，重模型红线语义 ——
+  cascade:
+    enabled: false               # 级联开关（关闭时路由/判定共用 model）
+    router_model: "qwen-flash"   # 轻模型：路由 / 要素抽取（extraction Prompt）
+    judge_model: "deepseek-r1"   # 重模型：CRL/PS/正面回应/诱导 红线语义（semantic Prompt）
+  # —— Prompt Caching：同输入指纹直接复用本地缓存结果，零 Token ——
+  prompt_cache: true
+
+# ==================== 路径配置 ====================
+paths:
+  inputs_dir: "SourceData/DATA-QC-001电话审核质检Agent测评集/inputs"
+  labels_dir: "SourceData/DATA-QC-001电话审核质检Agent测评集/labels"
+  golden_dir: "golden"
+  reports_dir: "reports"
+  logs_dir: "logs"
+
+# ==================== 规则开关（按 rule_id 粒度；CS-001 登记保留位、不输出） ====================
+rules:
+  enabled:
+    - CRL-001
+    - CRL-002
+    - CRL-003
+    - CRL-004
+    - CRL-005
+    - PS-001
+    - PS-002
+    - PS-003
+    - PS-004
+    - PS-005
+    - VR-001
+    - VR-002
+
+# ==================== Web 服务 ====================
+server:
+  host: "127.0.0.1"        # 本地服务，仅本机可访问；docker 部署由 compose 覆盖为 0.0.0.0
+  port: 8000
+
+# ==================== ReAct 解读层 ====================
+react:
+  max_steps: 8             # ReAct 最大循环步数（防死循环）
+  batch_report_cached: true  # 批次输入未变化时复用缓存报告，不重复耗 token
+
+# ==================== 持久化 / 运行 profile ====================
+# demo profile：SQLite + SqliteSaver Checkpoint + Celery eager + 进程内 Beat 模拟（纯 Python 可跑）
+# docker profile：PostgreSQL + Redis + Celery Worker/Beat 正式编排（docker-compose，
+#                 DSN 由环境变量 QC_PG_DSN 覆盖，本字段仅 demo 默认值）
+runtime:
+  profile: "demo"          # demo | docker
+  database_url: "sqlite:///./data/qc_agent.db"
+  checkpoint_db: "./data/checkpoints.sqlite"
+  data_dir: "./data"
+
+# ==================== 定时调度 ====================
+schedule:
+  report_generate: "0 15 * * *"             # 每日 15:00 报告生成
+  batch_publish: "0 17 * * *"               # 每天 17:00 触发；任务内查工作日历决定发布或顺延
+  workday_calendar: "config/workdays.yaml"  # 工作日历（节假日配置项）
+  appeal_window_days: 7                     # 发布后可申诉时限(自然日)；Demo 占位值，产品确认后定稿
+
+# ==================== 50% 抽检（确定性分层随机，盐值留档可复现） ====================
+sampling:
+  salt: "QC-DEMO-SALT-20261217"   # 抽样盐值（生产请更换并留档）
+  ratio: 0.5                       # 层桶目标抽检率
+  hash: "md5-first4-be"            # MD5 前 4 字节转 int mod 10000
+
+# ==================== 认证 ====================
+auth:
+  mode: "demo_jwt"                    # demo_jwt（本地字典+session_id 隔离）；生产预留 oidc
+  secret: "CHANGE-ME-to-a-long-random-string"  # 生产必须更换（或环境变量注入强密钥）
+
+# ==================== 可观测性 ====================
+observability:
+  langsmith_enabled: false   # LangSmith 预留位（默认关）
+
+logging:
+  level: "INFO"

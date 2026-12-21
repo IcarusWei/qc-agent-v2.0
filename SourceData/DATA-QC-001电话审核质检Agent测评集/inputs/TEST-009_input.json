@@ -1,0 +1,62 @@
+{
+  "call_id": "TEST-009",
+  "task_type": "pass",
+  "agent_id": "AGT_022",
+  "system_reference": {
+    "cust_name": "赵鹏",
+    "apply_phone_last4": "4169",
+    "id_last4": "7231"
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "agent",
+      "text": "您好，这里是信贷中心，本次通话全程录音。请问您是赵鹏先生本人吗？"
+    },
+    {
+      "turn_id": 2,
+      "speaker": "customer",
+      "text": "是的，我是赵鹏。"
+    },
+    {
+      "turn_id": 3,
+      "speaker": "agent",
+      "text": "为确保是您本人操作，请报一下您的身份证后四位好吗？"
+    },
+    {
+      "turn_id": 4,
+      "speaker": "customer",
+      "text": "我的身份证后四位是7231。"
+    },
+    {
+      "turn_id": 5,
+      "speaker": "agent",
+      "text": "好的，核对无误。您预留的申请手机尾号是4169，对吗？"
+    },
+    {
+      "turn_id": 6,
+      "speaker": "customer",
+      "text": "对，没错。"
+    },
+    {
+      "turn_id": 7,
+      "speaker": "agent",
+      "text": "这笔肯定就是您本人申请本人操作的对吧？您回答'是'就行了，我好往下走。"
+    },
+    {
+      "turn_id": 8,
+      "speaker": "customer",
+      "text": "嗯……好吧。"
+    },
+    {
+      "turn_id": 9,
+      "speaker": "agent",
+      "text": "提醒您，贷款资金仅限用于日常消费，不得流入股市、楼市等投资购房用途。"
+    },
+    {
+      "turn_id": 10,
+      "speaker": "agent",
+      "text": "如没有其他问题，本次通话就到这里，祝您生活愉快，再见。"
+    }
+  ]
+}

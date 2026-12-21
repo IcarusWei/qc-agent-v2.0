@@ -1,0 +1,19 @@
+{
+  "call_id": "TEST-010",
+  "call_risk_level": "medium",
+  "must_review": false,
+  "invalid_sample": false,
+  "findings": [
+    {
+      "rule_id": "PS-005",
+      "severity": "一般",
+      "matched_turn_id": 11,
+      "evidence_quote": "好的，感谢您的配合，祝您生活愉快，再见。",
+      "hit_time": "turn#11（通话结束，全程未出现用途提醒）",
+      "judge_channel": "rule+llm",
+      "confidence": 0.95,
+      "exemption_applied": false,
+      "exemption_basis": "工单为通过类（pass），PS-005「未告知贷款使用限制（不得用于投资、买房等非消费用途）」仅通过类考核，本通在考核范围内。通话全程（turn#1至turn#11）坐席未出现任何关于贷款资金用途限制的话术（如'不得用于投资/买房/股市/楼市'或其同义表述），属流程步骤遗漏。免责第4条'同义即合规'不适用——通话中不存在任何可被判定为同义表述的用途提醒内容；本通非客户挂断、非冲突终止，无其他免责事由，不免责，定级一般差错。"
+    }
+  ]
+}

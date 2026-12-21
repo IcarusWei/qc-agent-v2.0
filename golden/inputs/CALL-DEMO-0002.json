@@ -1,0 +1,20 @@
+{
+  "call_id": "CALL-DEMO-0002",
+  "task_type": "pass",
+  "agent_id": "AGT_012",
+  "system_reference": {
+    "cust_name": "张*",
+    "apply_phone_last4": "6688",
+    "id_last4": "1234"
+  },
+  "turns": [
+    {"turn_id": 1, "speaker": "agent",    "text": "您好，请问是张伟先生本人吗？"},
+    {"turn_id": 2, "speaker": "customer", "text": "是的，我是张伟。"},
+    {"turn_id": 3, "speaker": "agent",    "text": "好的，本次通话全程录音，请您留意。"},
+    {"turn_id": 4, "speaker": "agent",    "text": "麻烦您报一下身份证后四位，我给您核对一下。"},
+    {"turn_id": 5, "speaker": "customer", "text": "好，我报一下，5678。"},
+    {"turn_id": 6, "speaker": "agent",    "text": "另外核实一下，您申请手机尾号是 6688，是您本人在使用吗？"},
+    {"turn_id": 7, "speaker": "customer", "text": "是的，那个号是我在用。"},
+    {"turn_id": 8, "speaker": "agent",    "text": "温馨提示：贷款请勿用于投资、购房，感谢您的接听，再见。"}
+  ]
+}

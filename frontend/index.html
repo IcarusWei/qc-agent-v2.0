@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>电话审核全量质检 Agent · 工作台</title>
+  <!-- 内联 SVG favicon：免文件依赖，浏览器不再回退请求 /favicon.ico -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9E%3C/text%3E%3C/svg%3E">
+  <!-- 免构建 SPA：本地 vendor 依赖（Vue3 / Element Plus / ECharts，离线可跑，不依赖外部 CDN） -->
+  <link rel="stylesheet" href="vendor/element-plus.css">
+  <style>
+    html, body { margin: 0; height: 100%; background: #f5f7fa; }
+    #app { height: 100%; }
+    .page { padding: 16px 24px; }
+    .mono { font-family: Consolas, Monaco, monospace; }
+    .risk-high { color: #f56c6c; font-weight: 700; }
+    .risk-medium { color: #e6a23c; font-weight: 700; }
+    .risk-qualified { color: #67c23a; font-weight: 700; }
+    .risk-na { color: #909399; font-weight: 700; }
+    .turn-hit { background: #fef0f0; border-left: 3px solid #f56c6c; }
+    .turn-agent { color: #409eff; }
+    .turn-customer { color: #67c23a; }
+    .evidence { background: #fdf6ec; padding: 6px 10px; border-radius: 4px;
+                font-size: 12px; color: #b88230; }
+    .candidate-tag { margin-left: 6px; }
+    .login-box { width: 380px; margin: 12% auto 0; }
+    .seg-title { font-weight: 600; margin: 12px 0 6px; color: #303133; }
+    .kv { font-size: 13px; color: #606266; line-height: 1.9; }
+    .kv b { color: #303133; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <!-- Vue 3 + Element Plus（本地 vendor 全局构建，无构建步骤、无 CDN 依赖） -->
+  <script src="vendor/vue.global.prod.js"></script>
+  <script src="vendor/element-plus.full.min.js"></script>
+  <script src="vendor/element-plus.zh-cn.min.js"></script>
+  <script src="vendor/echarts.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

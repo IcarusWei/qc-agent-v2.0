@@ -1,0 +1,41 @@
+# ============================================================
+# .gitignore —— 电话审核全量质检 Agent V2.1
+# 原则：密钥/环境配置/运行数据一律不入库（重构指南不变量 6）
+# 注意：.gitignore 不支持行内注释，注释必须独占一行
+# ============================================================
+
+# —— Python 虚拟环境与字节码 ——
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# —— 运行数据（demo 运行产生，不入库）——
+# data/ = SQLite 业务库 qc_agent.db / checkpoints.sqlite / inputs 原始载荷落档
+data/
+logs/
+reports/
+
+# —— 配置与密钥（API/环境配置；模板见 config.example.yaml / .env.example）——
+config.yaml
+.env
+.env.*
+!.env.example
+!config.example.yaml
+
+# —— 业务文档（公司 Spec/规则手册/SOP，不入公开版本库）——
+label files/
+
+# —— Docker 运行产物 ——
+*.log
+
+# —— IDE / 工具 ——
+.vscode/
+.idea/
+.trae/
+.trae-html-share-packages/
+
+# —— 系统文件 ——
+Thumbs.db
+.DS_Store

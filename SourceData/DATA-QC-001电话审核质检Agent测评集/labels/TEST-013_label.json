@@ -1,0 +1,19 @@
+{
+  "call_id": "TEST-013",
+  "call_risk_level": "high",
+  "must_review": true,
+  "invalid_sample": false,
+  "findings": [
+    {
+      "rule_id": "CRL-001",
+      "severity": "严重",
+      "matched_turn_id": 9,
+      "evidence_quote": "你资质那么差还想贷款？也不照照镜子看看自己什么条件，做假资料骗贷还好意思打电话来问！",
+      "hit_time": "turn#9（坐席面对客户质疑审核结果时，使用贬损辱骂并指控客户做假资料骗贷）",
+      "judge_channel": "rule+llm",
+      "confidence": 0.96,
+      "exemption_applied": false,
+      "exemption_basis": "工单为拒绝类（reject），但 CRL-001 属合规红线，依 RULE-QC 第7章适用范围列与第4章工单类型风险分层原则，红线类规则全量考核（通过+拒绝均判），reject 不豁免。坐席在 turn#9 对客户使用贬损性辱骂言语（资质那么差、不照照镜子）并无依据指控客户做假资料骗贷，同时构成辱骂与欺骗性指控，命中 CRL-001。免责第2条不适用——该免责针对客户情绪激动持续辱骂骚扰、坐席礼貌终止，本例辱骂方为坐席而非客户，且坐席并非礼貌终止。call_risk_level=high、must_review=true。其余环节（录音提醒、口头身份确认+客户正面回应、身份证后四位客户自报2948一致、申请手机尾号坐席报出6172一致、本人自愿操作非诱导）均合规；reject 类本就不考核流程完整性与要素一致性，findings 仅 CRL-001 一条。"
+    }
+  ]
+}

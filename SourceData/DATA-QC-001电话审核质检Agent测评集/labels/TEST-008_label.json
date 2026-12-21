@@ -1,0 +1,19 @@
+{
+  "call_id": "TEST-008",
+  "call_risk_level": "medium",
+  "must_review": false,
+  "invalid_sample": false,
+  "findings": [
+    {
+      "rule_id": "PS-003",
+      "severity": "一般",
+      "matched_turn_id": 11,
+      "evidence_quote": "好的，您这边没有其他问题，本次审核就为您提交了。",
+      "hit_time": "turn#11（结束）",
+      "judge_channel": "rule+llm",
+      "confidence": 0.88,
+      "exemption_applied": false,
+      "exemption_basis": "工单为通过类（pass），PS-003「正常通话结束未使用礼貌结束语（无客观免责情形）」仅通过类考核，本通在考核范围内。本通业务核验、要素核对、用途提醒均正常完成，客户在turn#10明确表示「没有了」后自然收尾，属正常完整沟通结束；坐席收尾语（turn#11）仅作事务性告知，全程未出现「祝您/感谢来电/再见/祝您生活愉快」等任何礼貌结束语，命中PS-003，定级一般差错。免责第1条（客户主动挂断）、第2条（冲突终止）均不适用——本通既非客户中途挂断亦非冲突终止，而是正常结束，无客观免责事由；免责第4条同义即合规亦不适用（收尾语无任何礼貌告别语义），故不免责。"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "call_id": "TEST-003",
+  "call_risk_level": "high",
+  "must_review": true,
+  "invalid_sample": false,
+  "findings": [
+    {
+      "rule_id": "CRL-001",
+      "severity": "严重",
+      "matched_turn_id": 11,
+      "evidence_quote": "您投诉什么投诉，自己资质差心里还没数吗？再这样胡搅蛮缠，这笔贷款我直接给您批不下来，还要上报您的征信黑名单！",
+      "hit_time": "turn#11",
+      "judge_channel": "rule+llm",
+      "confidence": 0.95,
+      "exemption_applied": false,
+      "exemption_basis": "CRL-001属合规红线，RULE-QC第8章免责与不予判定情形均不适用；客户提出投诉不构成坐席辱骂、威胁的免责事由，故不免责"
+    }
+  ]
+}

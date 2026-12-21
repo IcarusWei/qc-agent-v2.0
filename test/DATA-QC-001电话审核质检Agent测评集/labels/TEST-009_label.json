@@ -1,0 +1,19 @@
+{
+  "call_id": "TEST-009",
+  "call_risk_level": "medium",
+  "must_review": false,
+  "invalid_sample": false,
+  "findings": [
+    {
+      "rule_id": "PS-004",
+      "severity": "一般",
+      "matched_turn_id": 7,
+      "evidence_quote": "这笔肯定就是您本人申请本人操作的对吧？您回答'是'就行了，我好往下走。",
+      "hit_time": "turn#7（本人操作核验）",
+      "judge_channel": "rule+llm",
+      "confidence": 0.92,
+      "exemption_applied": false,
+      "exemption_basis": "工单为通过类（pass），PS-004「核实问题时诱导、暗示客户回答，替客户作答」仅通过类考核，本通在考核范围内。坐席在本人操作核验环节（turn#7）使用明显诱导话术：1）暗示答案——以'肯定就是……对吧'预设结论，不给客户自主表述空间；2）替客户作答——明确指示'您回答\"是\"就行了'，剥夺客户独立表达权；3）以推进流程施压——'我好往下走'暗示客户只需配合即可跳过实质核验。以上均属SOP-AW第6步'不诱导、不暗示客户回答、不替客户作答'的明确违规。免责第4条不适用——此处并非'表述与示例不一致但核心意思同义'，而是完全背离非诱导性提问规范；无其他免责事由，不免责，定级一般差错。"
+    }
+  ]
+}
