@@ -28,8 +28,16 @@ import workflow.checkpoint as cp_mod
 import tasks.scheduler  # noqa: F401 （触发 celery app 装配）
 from workflow import hitl, graph as graphs, appeal as appeal_mod
 from tasks import report_gen, publish as publish_mod
-from tasks.workdays import is_workday
-from datetime import date
+from tasks.workdays import is_workday, next_workday
+from datetime import date, timedelta
+
+
+def _workday_today() -> str:
+    """测试用发布日：今天；若恰逢非工作日则顺延到下一个工作日（保证发布场景任何日期可跑）。"""
+    d = date.today()
+    if not is_workday(d):
+        d = next_workday(d - timedelta(days=1))
+    return d.isoformat()
 
 
 def reset_all():
@@ -80,11 +88,12 @@ def scenario_a():
         assert concl.call_conclusion_version == 0
         assert concl.call_risk_level == "qualified"
 
-    # 15:00 装配 + node6 挂起
-    r = report_gen.generate_daily_reports(publish_date="2026-12-17")
-    assert r["draft_batch_id"] == "DRAFT-2026-12-17", r
+    # 15:00 装配 + node6 挂起（发布日动态取"今天或下一工作日"，消除日期硬编码）
+    pub_day = _workday_today()
+    r = report_gen.generate_daily_reports(publish_date=pub_day)
+    assert r["draft_batch_id"] == f"DRAFT-{pub_day}", r
     with session_scope() as s:
-        row = s.get(QcBatchReport, ("DRAFT-2026-12-17", 0))
+        row = s.get(QcBatchReport, (f"DRAFT-{pub_day}", 0))
         assert row.report_status == "in_review"  # node6 进入审核态
         seg = json.loads(row.reviewed_audio_summary)
         assert seg["count"] == 1 and seg["calls"][0]["call_id"] == payload["call_id"]
@@ -93,22 +102,22 @@ def scenario_a():
     assert view_rows() == [], "中间态不得对外可见"
 
     # node6 approve → ready_to_publish
-    hitl.submit_batch_review("DRAFT-2026-12-17", {
+    hitl.submit_batch_review(f"DRAFT-{pub_day}", {
         "review_id": "REV-B-001", "reviewer": "qc_lead", "decision": "approve",
         "comment": "批次确认",
     })
     with session_scope() as s:
-        assert s.get(QcBatchReport, ("DRAFT-2026-12-17", 0)).report_status == "ready_to_publish"
+        assert s.get(QcBatchReport, (f"DRAFT-{pub_day}", 0)).report_status == "ready_to_publish"
 
-    # 17:00 发布（工作日 2026-12-17 为周四）
-    assert is_workday(date(2026, 12, 17))
-    out = publish_mod.publish_batch("DRAFT-2026-12-17", today="2026-12-17")
-    assert out["published"] and out["publish_batch_id"] == "PUB-20261217-01", out
+    # 17:00 发布（pub_day 已确保为工作日，批次号按实际发布日编序）
+    assert is_workday(date.fromisoformat(pub_day))
+    out = publish_mod.publish_batch(f"DRAFT-{pub_day}", today=pub_day)
+    assert out["published"] and out["publish_batch_id"] == f"PUB-{pub_day.replace('-', '')}-01", out
 
     # v0 挂 source_batch_id 且 is_current；对外视图出现该通话
     with session_scope() as s:
         concl = s.get(QcCallConclusion, (payload["call_id"], 0))
-        assert concl.source_batch_id == "PUB-20261217-01" and concl.is_current
+        assert concl.source_batch_id == f"PUB-{pub_day.replace('-', '')}-01" and concl.is_current
     assert view_rows() == [(payload["call_id"], 0)]
 
     # review_id 幂等：重复提交 node6 回填不重复落库
@@ -168,21 +177,27 @@ def scenario_c(published_call_id: str):
         assert cur.call_conclusion_version == 0, "published 前不得切换 is_current"
 
     # 更正批次 node6 approve → publish → published 之后原子切换
-    corr_draft = "DRAFT-2026-12-17-CORR"
+    # 草稿批次号从改判返回值取真实值（appeal._today() 取系统日期，消除硬编码）
+    corr_draft = out["batch_result"]["publish_batch_id"]     # DRAFT-{日期}-CORR
     hitl.submit_batch_review(corr_draft, {
         "review_id": "REV-D-001", "reviewer": "qc_lead", "decision": "approve",
         "comment": "更正批次确认",
     })
-    out2 = publish_mod.publish_batch(corr_draft, today="2026-12-17")
+    # 发布日取草稿日期；若恰逢非工作日顺延到下一工作日（批次号按实际发布日，§6.4）
+    corr_day = date.fromisoformat(corr_draft[len("DRAFT-"):-len("-CORR")])
+    if not is_workday(corr_day):
+        corr_day = next_workday(corr_day - timedelta(days=1))
+    out2 = publish_mod.publish_batch(corr_draft, today=corr_day.isoformat())
+    corr_pub_id = f"PUB-{corr_day.strftime('%Y%m%d')}-CORR-01"
     assert out2["published"] and out2["is_correction"], out2
-    assert out2["publish_batch_id"] == "PUB-20261217-CORR-01", out2
+    assert out2["publish_batch_id"] == corr_pub_id, out2
     assert published_call_id in out2["switched_calls"]
 
     with session_scope() as s:
         cur = db.get_current_conclusion(s, published_call_id)
         assert cur.call_conclusion_version == 1 and cur.is_current
         v1 = s.get(QcCallConclusion, (published_call_id, 1))
-        assert v1.source_batch_id == "PUB-20261217-CORR-01"
+        assert v1.source_batch_id == corr_pub_id
         cnt = s.query(QcCallConclusion).filter(
             QcCallConclusion.call_id == published_call_id,
             QcCallConclusion.is_current).count()
